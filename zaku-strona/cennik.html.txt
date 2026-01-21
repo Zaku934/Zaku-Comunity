@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Zaku Comunity – Cennik usług Roblox / grafika / 3D</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cennik usług Zaku Comunity: Roblox, modele 3D, grafika. Płatność PaySafeCard i BLIK.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #050013;
+            --bg-glass: rgba(10, 0, 40, 0.82);
+            --accent: #ff5af1;
+            --accent2: #4af4ff;
+            --accent3: #a855ff;
+            --text-main: #fdf4ff;
+            --text-muted: #b3b1ff;
+            --border: rgba(148, 163, 255, 0.5);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background:
+                radial-gradient(circle at 10% -10%, #43127b 0, transparent 55%),
+                radial-gradient(circle at 100% 10%, #1d4ed8 0, transparent 55%),
+                linear-gradient(135deg, #050013 0, #120022 50%, #1b0142 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        img { max-width: 100%; display: block; }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem 1.5rem 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .orb {
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .orb-1 { background:#ff5af1; top:-150px; left:-120px; }
+        .orb-2 { background:#4af4ff; bottom:-160px; right:-120px; }
+
+        /* NAVBAR */
+
+        .nav { margin-bottom: 1.8rem; }
+        .nav-inner {
+            display:flex; align-items:center; justify-content:space-between; gap:1rem;
+            padding:0.75rem 1.1rem;
+            background:rgba(5,0,25,0.85);
+            border-radius:999px;
+            border:1px solid rgba(148,163,255,0.4);
+            backdrop-filter:blur(20px);
+            box-shadow:0 18px 40px rgba(15,23,42,0.8);
+        }
+        .brand { display:flex; align-items:center; gap:0.75rem; }
+        .brand-logo {
+            width:46px; height:46px; border-radius:16px; overflow:hidden;
+            background:radial-gradient(circle at 30% 0,#ff5af1 0,#4af4ff 50%,#050013 90%);
+            box-shadow:0 0 25px rgba(255,90,241,0.7);
+            flex-shrink:0;
+        }
+        .brand-meta { display:flex; flex-direction:column; gap:0.1rem; }
+        .brand-name { font-weight:800; letter-spacing:0.12em; text-transform:uppercase; font-size:0.9rem; }
+        .brand-sub { font-size:0.8rem; color:var(--text-muted); }
+
+        .nav-links { display:flex; gap:1.4rem; font-size:0.86rem; }
+        .nav-links a {
+            position:relative; color:var(--text-muted);
+        }
+        .nav-links a::after {
+            content:""; position:absolute; left:0; bottom:-0.15rem; width:0; height:2px;
+            border-radius:999px;
+            background:linear-gradient(90deg,var(--accent),var(--accent2));
+            transition:width 0.2s ease-out;
+        }
+        .nav-links a:hover { color:var(--text-main); }
+        .nav-links a:hover::after { width:100%; }
+
+        .btn {
+            border-radius:999px;
+            padding:0.55rem 1.4rem;
+            font-size:0.85rem;
+            font-weight:600;
+            border:1px solid transparent;
+            display:inline-flex;
+            align-items:center;
+            gap:0.4rem;
+            cursor:pointer;
+            transition:all 0.16s ease-out;
+            white-space:nowrap;
+        }
+        .btn-primary {
+            background:radial-gradient(circle at 10% -10%,var(--accent) 0,var(--accent3) 40%,var(--accent2) 100%);
+            color:#120014;
+            box-shadow:0 12px 32px rgba(255,90,241,0.55);
+        }
+        .btn-primary:hover { transform:translateY(-1px) scale(1.01); filter:brightness(1.05); }
+        .btn-ghost {
+            background:rgba(7,7,40,0.85);
+            border-color:var(--border);
+            color:var(--text-muted);
+        }
+        .btn-ghost:hover {
+            background:rgba(15,23,42,0.95);
+            color:var(--text-main);
+        }
+
+        /* HERO / HEADER CENNIKA */
+
+        .hero {
+            padding:0.4rem 0 2rem;
+        }
+        .hero-kicker {
+            font-size:0.78rem;
+            text-transform:uppercase;
+            letter-spacing:0.22em;
+            color:var(--accent2);
+            margin-bottom:0.5rem;
+        }
+        .hero-title {
+            font-size:clamp(2rem,3.2vw,2.4rem);
+            font-weight:800;
+            margin-bottom:0.5rem;
+        }
+        .hero-title span {
+            background:linear-gradient(90deg,var(--accent),var(--accent2));
+            -webkit-background-clip:text;
+            color:transparent;
+            text-shadow:0 0 24px rgba(255,90,241,0.7);
+        }
+        .hero-sub {
+            font-size:0.95rem;
+            color:var(--text-muted);
+            max-width:40rem;
+            margin-bottom:1.1rem;
+        }
+        .hero-actions { display:flex; flex-wrap:wrap; gap:0.7rem; }
+
+        /* SEKCJE */
+
+        section { padding:1.6rem 0 0; }
+        .section-head { margin-bottom:1.1rem; }
+        .section-kicker {
+            font-size:0.78rem; text-transform:uppercase; letter-spacing:0.18em;
+            color:var(--accent2); margin-bottom:0.25rem;
+        }
+        .section-title { font-size:1.35rem; font-weight:700; margin-bottom:0.1rem; }
+        .section-desc { font-size:0.9rem; color:var(--text-muted); max-width:42rem; }
+
+        .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem; }
+
+        .card {
+            border-radius:1.1rem;
+            padding:1rem;
+            background:var(--bg-glass);
+            border:1px solid var(--border);
+            box-shadow:0 14px 36px rgba(15,23,42,0.85);
+            font-size:0.9rem;
+        }
+        .card h3 { font-size:1.02rem; margin-bottom:0.35rem; }
+        .card p { font-size:0.88rem; color:var(--text-muted); }
+
+        ul.clean { list-style:none; margin-top:0.4rem; font-size:0.86rem; color:var(--text-muted); }
+        ul.clean li { margin-bottom:0.35rem; }
+        ul.clean li::before {
+            content:"•"; color:var(--accent); margin-right:0.4rem;
+        }
+
+        /* TABELA CENNIKA */
+
+        .price-table {
+            width:100%;
+            border-collapse:collapse;
+            margin-top:0.6rem;
+            font-size:0.88rem;
+        }
+        .price-table th,
+        .price-table td {
+            padding:0.45rem 0.5rem;
+            border-bottom:1px solid rgba(148,163,184,0.4);
+        }
+        .price-table th {
+            text-align:left;
+            font-size:0.8rem;
+            text-transform:uppercase;
+            letter-spacing:0.12em;
+            color:var(--accent2);
+        }
+        .price-table td.price {
+            text-align:right;
+            font-weight:600;
+            color:var(--accent);
+        }
+        .price-note {
+            font-size:0.8rem;
+            color:var(--text-muted);
+            margin-top:0.5rem;
+            font-style:italic;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top:1px solid rgba(88,28,135,0.9);
+            background:rgba(2,0,20,0.98);
+            margin-top:2.4rem;
+        }
+        .footer-inner {
+            max-width:1100px;
+            margin:0 auto;
+            padding:1rem 1.5rem 1.3rem;
+            font-size:0.8rem;
+            color:var(--text-muted);
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:1rem;
+            flex-wrap:wrap;
+        }
+        .footer-links { display:flex; gap:0.9rem; }
+        .footer-links a:hover { color:var(--text-main); }
+
+        @media (max-width: 780px) {
+            .nav-links { display:none; }
+            .page { padding-inline:1.1rem; }
+            .grid-2 { grid-template-columns:minmax(0,1fr); }
+        }
+        @media (max-width: 500px) {
+            .nav-inner { padding-inline:0.8rem; }
+            .brand-sub { max-width:11rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="page">
+        <!-- NAVBAR -->
+        <header class="nav">
+            <div class="nav-inner">
+                <div class="brand">
+                    <div class="brand-logo">
+                        <!-- ta sama ścieżka co w index.html -->
+                        <img src="img/logo-zaku.png" alt="Logo Zaku Comunity">
+                    </div>
+                    <div class="brand-meta">
+                        <div class="brand-name">Zaku Comunity</div>
+                        <div class="brand-sub">cennik usług Roblox / grafika / 3D</div>
+                    </div>
+                </div>
+
+                <nav>
+                    <div class="nav-links">
+                        <a href="index.html">Strona główna</a>
+                        <a href="#roblox">Roblox</a>
+                        <a href="#platnosci">Płatności</a>
+                        <a href="#kontakt">Kontakt</a>
+                    </div>
+                    <a href="index.html" class="btn btn-ghost">Powrót</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- HERO CENNIK -->
+        <section class="hero">
+            <div class="hero-kicker">Cennik usług</div>
+            <h1 class="hero-title">
+                Zaku Comunity – <span>oficjalny cennik usług serwera</span>
+            </h1>
+            <p class="hero-sub">
+                Tutaj znajdziesz aktualne ceny naszych usług, głównie związanych z
+                platformą <strong>Roblox</strong>, grafiką oraz modelowaniem 3D.
+                Jeśli potrzebujesz czegoś niestandardowego – odezwij się na Discordzie, wycenimy projekt indywidualnie.
+            </p>
+            <div class="hero-actions">
+                <a href="https://discord.gg/vcCm98RbZQ" class="btn btn-primary">
+                    Zamów przez Discorda
+                </a>
+                <a href="index.html" class="btn btn-ghost">
+                    Wróć na stronę główną
+                </a>
+            </div>
+        </section>
+
+        <!-- PŁATNOŚCI + INFO -->
+        <section id="platnosci">
+            <div class="section-head">
+                <div class="section-kicker">Płatności</div>
+                <h2 class="section-title">Formy płatności na naszym serwerze</h2>
+                <p class="section-desc">
+                    Wszystkie usługi zlecasz przez Discorda. Po uzgodnieniu projektu i ceny
+                    dostaniesz dokładne dane do płatności i termin realizacji.
+                </p>
+            </div>
+
+            <div class="grid-2">
+                <article class="card">
+                    <h3>Akceptowane metody płatności</h3>
+                    <ul class="clean">
+                        <li><strong>PaySafeCard</strong></li>
+                        <li><strong>BLIK</strong></li>
+                    </ul>
+                    <p class="price-note">
+                        Pamiętaj: nie wysyłaj środków, dopóki nie dogadamy dokładnie usługi
+                        i nie potwierdzimy szczegółów z oficjalnego konta.
+                    </p>
+                </article>
+
+                <article class="card">
+                    <h3>Jak wygląda zlecenie?</h3>
+                    <ul class="clean">
+                        <li>piszesz na Discordzie, co dokładnie chcesz zrobić</li>
+                        <li>dostajesz wycenę + przybliżony czas realizacji</li>
+                        <li>po akceptacji – płatność PSC / BLIK</li>
+                        <li>po zakończeniu – wysyłamy gotowy projekt / pliki</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- CENNIK ROBLOX -->
+        <section id="roblox">
+            <div class="section-head">
+                <div class="section-kicker">Roblox</div>
+                <h2 class="section-title">Cennik usług Roblox – Zaku Comunity</h2>
+                <p class="section-desc">
+                    Poniżej aktualne ceny za konkretne usługi Roblox. 
+                    Jeśli potrzebujesz pakietu (np. kilka modeli + system) – pisz, ustalimy cenę zestawu.
+                </p>
+            </div>
+
+            <article class="card">
+                <h3>Lista usług Roblox</h3>
+
+                <table class="price-table">
+                    <thead>
+                        <tr>
+                            <th>Usługa</th>
+                            <th class="price">Cena</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Dodanie systemu jazdy na auta</td>
+                            <td class="price">5 zł</td>
+                        </tr>
+                        <tr>
+                            <td>Otwierane skrytki w pojazdach</td>
+                            <td class="price">5 zł</td>
+                        </tr>
+                        <tr>
+                            <td>Stworzenie modelu wozu strażackiego</td>
+                            <td class="price">20 zł</td>
+                        </tr>
+                        <tr>
+                            <td>Stworzenie numerów operacyjnych / napisów</td>
+                            <td class="price">2 zł</td>
+                        </tr>
+                        <tr>
+                            <td>Tworzenie budynków</td>
+                            <td class="price">15 zł</td>
+                        </tr>
+                        <tr>
+                            <td>Stworzenie tekstury</td>
+                            <td class="price">4 zł</td>
+                        </tr>
+                        <tr>
+                            <td>Stworzenie auta</td>
+                            <td class="price">15 zł</td>
+                        </tr>
+                        <tr>
+                            <td>Stworzenie modelu busa</td>
+                            <td class="price">20 zł</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p class="price-note">
+                    ***Cennik może się zmienić w każdej chwili.***<br>
+                    Ostateczna cena każdej usługi jest potwierdzana indywidualnie na Discordzie.
+                </p>
+            </article>
+        </section>
+
+        <!-- KONTAKT -->
+        <section id="kontakt">
+            <div class="section-head">
+                <div class="section-kicker">Kontakt</div>
+                <h2 class="section-title">Chcesz zamówić usługę?</h2>
+                <p class="section-desc">
+                    Najszybciej dogadamy się na Discordzie. 
+                    Opisz, co dokładnie potrzebujesz (np. typ modelu, ilość, termin), a my wrócimy z wyceną.
+                </p>
+            </div>
+
+            <div class="grid-2">
+                <article class="card">
+                    <h3>Discord – zamówienia</h3>
+                    <p>
+                        Wejdź na serwer:
+                    </p>
+                    <ul class="clean">
+                        <li>napisz do właściciela / administracji</li>
+                        <li>albo otwórz ticket / skorzystaj z kanału kontaktowego (jeśli jest)</li>
+                    </ul>
+                    <a href="https://discord.gg/vcCm98RbZQ" class="btn btn-primary" style="margin-top:0.7rem; display:inline-flex;">
+                        Wejdź na serwer Zaku Comunity
+                    </a>
+                </article>
+
+                <article class="card">
+                    <h3>Mail</h3>
+                    <p style="color:var(--text-muted); font-size:0.88rem;">
+                        Jeśli wolisz kontakt poza Discordem albo chodzi o większe zlecenia / współprace,
+                        możesz napisać bezpośrednio na maila.
+                    </p>
+                    <p style="margin-top:0.5rem; font-size:0.88rem;">
+                        E‑mail: <strong>zaku.groups@gmail.com</strong><br>
+                        <span style="font-size:0.78rem; color:var(--text-muted);">
+                            Pod ten adres wysyłaj szczegóły zlecenia, screeny, pliki referencyjne itd.
+                        </span>
+                    </p>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div>© <span id="year"></span> Zaku Comunity. Cennik usług.</div>
+            <div class="footer-links">
+                <a href="index.html">Strona główna</a>
+                <a href="#roblox">Roblox</a>
+                <a href="#platnosci">Płatności</a>
+                <a href="#kontakt">Kontakt</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
